@@ -1,0 +1,22 @@
+$ python --version
+Python 3.13.13
+exit=0
+$ python -m unittest discover -s tests -v
+test_half_wave_repeats_load (test_linematch.LineMatchTests.test_half_wave_repeats_load) ... ok
+test_invalid_inputs (test_linematch.LineMatchTests.test_invalid_inputs) ... ok
+test_magnitude_invariant (test_linematch.LineMatchTests.test_magnitude_invariant) ... ok
+test_matched (test_linematch.LineMatchTests.test_matched) ... ok
+test_normalization_and_losses (test_linematch.LineMatchTests.test_normalization_and_losses) ... ok
+test_open_and_short (test_linematch.LineMatchTests.test_open_and_short) ... ok
+test_passive_power_bounds (test_linematch.LineMatchTests.test_passive_power_bounds) ... ok
+test_quarter_wave (test_linematch.LineMatchTests.test_quarter_wave) ... ok
+test_source_conjugate_match (test_linematch.LineMatchTests.test_source_conjugate_match) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+exit=0
+$ python -m scripts.demo
+PASS exported 1500 numerical sweep points, plot and interactive report
+exit=0

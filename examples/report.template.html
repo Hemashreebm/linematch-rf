@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineMatch frequency sweep</title>
+<style>
+body{font:16px/1.5 system-ui;margin:auto;padding:2rem;max-width:850px;color:#163934;background:#f2f4ed}
+input,select{font:inherit}label{display:block;margin-bottom:.5em}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.5rem}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+img{width:100%;height:auto}a{color:#135653}
+</style>
+<h1>LineMatch frequency sweep</h1>
+<p>1 m lossless 50 Ω line, velocity factor 0.66, 75 Ω source. Numerical model.</p>
+<label>Load <select id="load"></select></label>
+<label>Frequency (MHz) <input id="frequency" type="range" min="1" max="300" value="100"> <output id="value">100</output></label>
+<dl id="results" aria-live="polite"></dl>
+<img src="frequency-sweep.png" alt="Reflection magnitude and source power delivered versus frequency">
+<p><a href="frequency-sweep.csv">Download numerical sweep</a></p>
+<script>
+const data = /* SWEEP_DATA */{};
+const loads=document.querySelector("#load"), frequency=document.querySelector("#frequency");
+const labels=["|Γ|","VSWR","Return loss (dB)","Mismatch loss (dB)","Input impedance","Source power delivered"];
+for(const name of Object.keys(data))loads.add(new Option(name));
+function show(){
+  const row=data[loads.value][Number(frequency.value)-1];
+  document.querySelector("#value").value=row[0];
+  const elements=labels.flatMap((text,i)=>{
+    const dt=document.createElement("dt"), dd=document.createElement("dd");
+    dt.textContent=text; dd.textContent=row[i+1]; return [dt,dd];
+  });
+  document.querySelector("#results").replaceChildren(...elements);
+}
+loads.addEventListener("change",show);
+frequency.addEventListener("input",show);
+show();
+</script>
+</html>
