@@ -56,6 +56,15 @@ class LineMatchTests(unittest.TestCase):
                 self.assertTrue(0 <= r.source_transfer <= 1)
                 self.assertGreaterEqual(r.mismatch_loss_db, 0)
 
+    def test_weakly_dissipative_load(self):
+        result = analyze(1e-16 + 30j)
+        expected = 4 * 50 * 1e-16 / (50**2 + 30**2)
+        self.assertAlmostEqual(result.source_transfer / expected, 1)
+        self.assertLess(result.vswr, inf)
+        self.assertGreater(result.return_loss_db, 0)
+        reactive = analyze(30j)
+        self.assertEqual((reactive.source_transfer, reactive.mismatch_loss_db), (0, inf))
+
     def test_invalid_inputs(self):
         for kwargs in ({"z0_ohm": 0}, {"velocity_factor": 2}, {"length_m": -1},
                        {"frequency_hz": -4}, {"frequency_hz": inf}, {"source_ohm": -1}):
